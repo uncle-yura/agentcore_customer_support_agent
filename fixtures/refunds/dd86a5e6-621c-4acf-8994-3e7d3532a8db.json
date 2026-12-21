@@ -1,0 +1,6 @@
+{
+  "order_id": "587ff4db-ba22-4a8e-a3cc-723570dc398a",
+  "customer_id": "d40814d8-80c1-709c-846f-c8e3ad243e24",
+  "amount_cents": 2599,
+  "outcome": "amount_exceeds_order"
+}

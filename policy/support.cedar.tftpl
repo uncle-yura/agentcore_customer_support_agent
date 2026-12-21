@@ -1,0 +1,37 @@
+permit(
+  principal is AgentCore::IamEntity,
+  action == AgentCore::Action::"support-orders___get_order",
+  resource == AgentCore::Gateway::"${gateway_arn}"
+)
+when {
+  principal.id == "arn:aws:sts::${account_id}:assumed-role/${runtime_role_name}"
+};
+
+permit(
+  principal is AgentCore::IamEntity,
+  action == AgentCore::Action::"support-customers___get_customer",
+  resource == AgentCore::Gateway::"${gateway_arn}"
+)
+when {
+  principal.id == "arn:aws:sts::${account_id}:assumed-role/${runtime_role_name}"
+};
+
+permit(
+  principal is AgentCore::IamEntity,
+  action == AgentCore::Action::"support-refunds___refund_customer",
+  resource == AgentCore::Gateway::"${gateway_arn}"
+)
+when {
+  principal.id == "arn:aws:sts::${account_id}:assumed-role/${runtime_role_name}" &&
+  context.input.amount_cents >= 1 &&
+  context.input.amount_cents <= 100000
+};
+
+forbid(
+  principal is AgentCore::IamEntity,
+  action == AgentCore::Action::"support-refunds___refund_customer",
+  resource == AgentCore::Gateway::"${gateway_arn}"
+)
+when {
+  context.input.amount_cents > 100000
+};

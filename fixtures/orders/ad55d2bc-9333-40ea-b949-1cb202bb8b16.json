@@ -1,0 +1,7 @@
+{
+  "order_id": "ad55d2bc-9333-40ea-b949-1cb202bb8b16",
+  "customer_id": "f418f498-e091-7039-8bce-ee7f8a052b06",
+  "status": "delivered",
+  "total_cents": 100000,
+  "refundable": true
+}

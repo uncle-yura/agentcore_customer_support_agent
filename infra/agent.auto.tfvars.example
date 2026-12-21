@@ -1,0 +1,9 @@
+# Copy to agent.auto.tfvars and replace these values before planning.
+# The deployment profile must point to this sandbox AWS account (not "default").
+account_id     = "123456789012"
+deploy_profile = "support-sandbox"
+project_name   = "support-demo"
+
+# Defaults; uncomment only if you need different locations or a redirect URI.
+# fixture_directory   = "../fixtures"
+# cognito_callback_url = "http://localhost:3000/callback"
